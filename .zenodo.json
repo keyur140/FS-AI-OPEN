@@ -1,0 +1,32 @@
+{
+  "title": "fsai-open: open, tested driverless software for the IMechE FS-AI ADS-DV",
+  "upload_type": "software",
+  "description": "Open, tested driverless software for the IMechE FS-AI ADS-DV. Stage 1: a DBC-checked CAN codec, a ROS 2 bridge with safety interlocks, a deterministic emulator of the VCU autonomous-system state machine and conformance and pitfall test suites. Stage 2: a driving stack (LiDAR-camera cone perception, EKF-SLAM with learned tyre slip, path and racing-line planning, latency-compensated control, every FS-AI 2026 event and inspection mission, sensor-loss EBS), seeded rule-conformant tracks, simulated sensors with trackside clutter, an outside referee, stress runs and real-time ROS 2 runs, all with SHA-256/Merkle provenance. Synthetic-validated only. Drafted with an AI assistant (Claude, Anthropic); all design decisions by the author. Licence: code MIT; documents and data outputs CC BY 4.0 where stated in the repository. A KP26 Research Lab project. KP26 Research Lab is the author's personal research name (independent; not a registered company). Conducted independently; not an official Brunel University London project. Use of AI assistance: an AI assistant (Claude, by Anthropic) helped write and test the code and draft documents under the author's direction; the research ideas, design and every key decision are the author's, who takes full responsibility for the work.",
+  "creators": [
+    {
+      "name": "PATEL, KEYUR SHAILESHKUMAR",
+      "orcid": "0009-0008-5261-043X",
+      "affiliation": "KP26 Research Lab (independent); MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Formula Student AI",
+    "driverless",
+    "CAN bus",
+    "ROS 2",
+    "SLAM",
+    "autonomous racing",
+    "verification",
+    "reproducibility",
+    "open science"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/keyur140/FS-AI-OPEN",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "access_right": "open"
+}

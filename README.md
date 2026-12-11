@@ -1,8 +1,33 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0072B2,50:6C5CE7,100:00B894&height=150&section=header&text=fsai-open&fontColor=ffffff&fontSize=52&desc=Open%2C%20tested%20driverless%20software%20for%20the%20IMechE%20FS-AI%20ADS-DV&descSize=15&descAlignY=72" alt="fsai-open" width="100%"/>
+</p>
+
+<p align="center">
+  <strong>A project of KP26 Research Lab</strong><br>
+  <sub>Independent AI research · London, UK</sub>
+</p>
+
 # fsai-open
 
 [![Zenodo DOI](https://zenodo.org/badge/1466028595.svg)](https://zenodo.org/badge/latestdoi/1466028595)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/keyur140/FS-AI-OPEN/badge)](https://scorecard.dev/viewer/?uri=github.com/keyur140/FS-AI-OPEN)
 [![tests](https://github.com/keyur140/FS-AI-OPEN/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/FS-AI-OPEN/actions/workflows/tests.yml)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/checks-194%20passed%2C%200%20failed-00b894?style=for-the-badge" alt="194 checks passed"/>
+  <img src="https://img.shields.io/badge/competition%20runs-15%2F15%20clean-257de0?style=for-the-badge" alt="15 of 15 competition runs clean"/>
+  <img src="https://img.shields.io/badge/inspections-4%2F4%20clean-6a4ce2?style=for-the-badge" alt="4 of 4 inspections clean"/>
+  <img src="https://img.shields.io/badge/real--time%20ROS%202%20runs-11%2F11%20clean-f47230?style=for-the-badge" alt="11 of 11 real-time runs clean"/>
+  <img src="https://img.shields.io/badge/stress%20runs-45%2C%200%20cones%20hit-ee7fac?style=for-the-badge" alt="45 stress runs, 0 cones hit"/>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+"/>
+  <img src="https://img.shields.io/badge/ROS%202-Humble-22314E?logo=ros&logoColor=white" alt="ROS 2 Humble"/>
+  <img src="https://img.shields.io/badge/Docker-one%20command-2496ED?logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/licence-MIT-f2a600" alt="MIT"/>
+  <img src="https://img.shields.io/badge/evidence-synthetic--validated-666666" alt="Synthetic-validated"/>
+  <a href="https://orcid.org/0009-0008-5261-043X"><img src="https://img.shields.io/badge/ORCID-0009--0008--5261--043X-A6CE39?logo=orcid&logoColor=white" alt="ORCID"/></a>
+</p>
 
 **Complete, open, tested driverless software for the IMechE FS-AI ADS-DV car: the safety link to the car, a full driving stack for every FS-AI 2026 event and inspection, and a desk copy of the car and track to test it all without the car.**
 
@@ -69,6 +94,30 @@ Version 0.2.0 (safety layer + driving stack) · Licence: MIT · Evidence level: 
 
 Without Docker (Python 3.10+): `pip install -r requirements.txt && python run_all.py`.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    subgraph SENSE["🔭 Sense"]
+        L[LiDAR] --> P[Perception<br/>cone clustering + filters]
+        C[Camera] --> P
+    end
+    subgraph THINK["🧠 Think"]
+        P --> S[SLAM<br/>EKF map + pose]
+        S --> PL[Planning<br/>path + racing line]
+        PL --> CT[Control<br/>pure pursuit + speed]
+    end
+    subgraph ACT["🛡️ Act safely"]
+        CT --> B[Bridge<br/>every rule enforced]
+        B <-->|CAN bus, 10 ms| V[VCU<br/>car or emulator]
+    end
+    M[Missions<br/>events + inspections] --> PL
+    R[Referee<br/>outside the stack] -. judges .-> V
+    style SENSE fill:#e8f1fc,stroke:#257de0
+    style THINK fill:#f0ecfc,stroke:#6a4ce2
+    style ACT fill:#e6f7f2,stroke:#00b894
+```
+
 ## What is inside
 
 | Part | What it does | Where |
@@ -109,6 +158,15 @@ See [reports/RESULTS.md](reports/RESULTS.md) and the six colour PDFs in [reports
 - 11 of 11 real-time runs in Docker, with every part as a separate ROS 2 process, were clean (for example trackdrive seed 3: 10 laps, 29.2-29.8 s after the first, 0 cones hit).
 - Stress runs show where it breaks: trackside clutter sometimes leaves one phantom cone in the map (1 of 3 and 2 of 3 runs clean in the two clutter rows), with no cone hit.
 - On real LiDAR scans (exploratory, one scene), the cone detector finds 75 % of cones up to 20 m against 95 % in the simulator; the gap is beyond 10 m. See `runs/exploratory_real/`.
+
+
+<p align="center">
+  <img src="docs/figures/trackdrive_laps.png" alt="Trackdrive lap times over 10 laps on seeds 1, 3 and 5: lap 1 is slower while the map is built, then laps settle at 35.4, 29.2 and 28.4 seconds" width="88%"/>
+</p>
+<p align="center">
+  <img src="docs/figures/stress_runs.png" alt="Autocross lap times for 15 stress conditions on 3 tracks: all 45 runs hit 0 cones; trackside clutter (1 of 3 clean) and the real-world mix (2 of 3 clean) left one phantom cone in the map" width="88%"/>
+</p>
+<p align="center"><sub>Figures: <code>python tools/make_readme_figures.py</code>, read from <code>runs/events/</code>.</sub></p>
 
 ## What we extend, and what it could mean (impact, in easy words)
 

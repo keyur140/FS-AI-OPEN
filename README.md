@@ -1,5 +1,9 @@
 # fsai-open
 
+[![Zenodo DOI](https://zenodo.org/badge/1466028595.svg)](https://zenodo.org/badge/latestdoi/1466028595)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/keyur140/FS-AI-OPEN/badge)](https://scorecard.dev/viewer/?uri=github.com/keyur140/FS-AI-OPEN)
+[![tests](https://github.com/keyur140/FS-AI-OPEN/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/FS-AI-OPEN/actions/workflows/tests.yml)
+
 **Complete, open, tested driverless software for the IMechE FS-AI ADS-DV car: the safety link to the car, a full driving stack for every FS-AI 2026 event and inspection, and a desk copy of the car and track to test it all without the car.**
 
 **Author:** KEYUR SHAILESHKUMAR PATEL · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

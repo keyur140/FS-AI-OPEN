@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0072B2,50:6C5CE7,100:00B894&height=150&section=header&text=fsai-open&fontColor=ffffff&fontSize=52&desc=Open%2C%20tested%20driverless%20software%20for%20the%20IMechE%20FS-AI%20ADS-DV&descSize=15&descAlignY=72" alt="fsai-open" width="100%"/>
+  <img src="https://raw.githubusercontent.com/keyur140/keyur140/main/assets/kp26-banner.png" alt="KP26 Research Lab — Keyur Patel" width="720"></p> <p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:0072B2,50:6C5CE7,100:00B894&height=150&section=header&text=fsai-open&fontColor=ffffff&fontSize=52&desc=Open%2C%20tested%20driverless%20software%20for%20the%20IMechE%20FS-AI%20ADS-DV&descSize=15&descAlignY=72" alt="fsai-open" width="100%"/>
 </p>
 
 <p align="center">
